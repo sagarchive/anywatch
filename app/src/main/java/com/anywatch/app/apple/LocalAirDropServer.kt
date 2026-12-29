@@ -51,7 +51,7 @@ object NfcTapDropBus {
 
 /**
  * Stock Android unprivileged `HostApduService` (`category="other"`, AID `D2760000850101`).
- * Runs the pure-Rust NFC Forum Type 4 Tag ISO-DEP APDU state machine (`crates/audio-driver-core/src/nfc_ndef.rs`).
+ * Runs the pure-Rust NFC Forum Type 4 Tag ISO-DEP APDU state machine (`crates/anywatch-core/src/nfc_ndef.rs`).
  *
  * Stock iPhone XS+ natively background-reads Type 4 NDEF URI tags and pops an iOS banner
  * that opens Safari straight into `LocalAirDropServer` — zero app needed on iPhone!
