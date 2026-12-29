@@ -1,8 +1,8 @@
+# Preserve Rust JNI bridge methods and kotlinx.serialization models
+-keep class com.anywatch.app.nativebridge.AnyWatchNativeBridge { *; }
+-keep class com.anywatch.app.watch.** { *; }
+-keep class com.anywatch.app.apple.** { *; }
 -keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
--keep class com.openaudiohub.app.data.** { *; }
--keepclassmembers class com.openaudiohub.app.data.** { *; }
--keep class com.openaudiohub.app.watch.** { *; }
--keepclassmembers class com.openaudiohub.app.watch.** { *; }
--keep class com.openaudiohub.app.drivers.NativeProtocolBridge {
+-keepclassmembers class * {
     native <methods>;
 }

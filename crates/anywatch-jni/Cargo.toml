@@ -1,0 +1,12 @@
+[package]
+name = "anywatch-jni"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-dependency Android JNI C-ABI bridge for anywatch-core"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anywatch-core = { path = "../anywatch-core" }

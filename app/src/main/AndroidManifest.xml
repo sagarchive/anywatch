@@ -10,20 +10,19 @@
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
 
-    <!-- Audio DSP & Connected-Device Foreground Service -->
-    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Foreground Connected-Device Service & Notifications -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Optional: Local LAN/Hotspot Pocket HCI Bridge, Zero-App Local Drop, NFC Type-4 HCE & Optical Cloud -->
+    <!-- Local Wi-Fi / Hotspot Pocket HCI Bridge, Zero-App Local Drop, NFC Type-4 HCE & Optical Cloud -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.NFC" />
     <uses-permission android:name="android.permission.CAMERA" />
 
-    <!-- Optional USB-C Host, Camera, NFC HCE & Bluetooth Hardware Features -->
+    <!-- Optional Hardware Features -->
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
@@ -33,14 +32,14 @@
 
     <application
         android:allowBackup="true"
-        android:label="OpenAudioHub"
+        android:label="AnyWatch"
         android:supportsRtl="true"
-        android:theme="@style/Theme.OpenAudioHub">
+        android:theme="@style/Theme.AnyWatch">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.OpenAudioHub">
+            android:theme="@style/Theme.AnyWatch">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -48,21 +47,10 @@
         </activity>
 
         <service
-            android:name=".service.OpenAudioHubService"
+            android:name=".service.AnyWatchService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
-
-        <service
-            android:name=".service.AncQuickSettingsTile"
-            android:exported="true"
-            android:icon="@android:drawable/stat_sys_headset"
-            android:label="OpenAudioHub ANC"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
 
         <!-- Zero-App iPhone NFC Type 4 NDEF Tag Emulator (AID D2760000850101, category=other) -->
         <service

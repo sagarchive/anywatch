@@ -1,0 +1,8 @@
+[package]
+name = "anywatch-core"
+version = "1.0.0"
+edition = "2021"
+description = "AnyWatch zero-panic, zero-dependency Rust protocol core for Apple Watch & zero-root Apple ecosystem interoperability on Android"
+license = "Apache-2.0"
+
+[dependencies]

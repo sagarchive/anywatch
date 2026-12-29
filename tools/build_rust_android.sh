@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Cross-compiles crates/audio-driver-jni (wrapping #![forbid(unsafe_code)] audio-driver-core)
-# into app/src/main/jniLibs/{arm64-v8a,armeabi-v7a}/libaudio_driver_jni.so.
+# Cross-compiles crates/anywatch-jni (wrapping #![forbid(unsafe_code)] anywatch-core)
+# into app/src/main/jniLibs/{arm64-v8a,armeabi-v7a}/libanywatch_jni.so.
 # Uses cargo-ndk if installed, or direct Android NDK clang linkers (zero crates.io deps required).
 set -euo pipefail
 
@@ -11,9 +11,9 @@ OUT_JNI="$ROOT_DIR/app/src/main/jniLibs"
 mkdir -p "$OUT_JNI/arm64-v8a" "$OUT_JNI/armeabi-v7a"
 
 if command -v cargo-ndk >/dev/null 2>&1; then
-    echo "Building Android .so libraries via cargo-ndk..."
-    (cd "$CRATES_DIR" && cargo ndk -t arm64-v8a -t armeabi-v7a -o "$OUT_JNI" build --release -p audio-driver-jni)
-    ls -lh "$OUT_JNI/arm64-v8a/libaudio_driver_jni.so" "$OUT_JNI/armeabi-v7a/libaudio_driver_jni.so"
+    echo "Building AnyWatch Android .so libraries via cargo-ndk..."
+    (cd "$CRATES_DIR" && cargo ndk -t arm64-v8a -t armeabi-v7a -o "$OUT_JNI" build --release -p anywatch-jni)
+    ls -lh "$OUT_JNI/arm64-v8a/libanywatch_jni.so" "$OUT_JNI/armeabi-v7a/libanywatch_jni.so"
     exit 0
 fi
 
@@ -35,10 +35,10 @@ echo "Using Android NDK toolchain: $TOOLCHAIN"
 export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$TOOLCHAIN/aarch64-linux-android26-clang"
 export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="$TOOLCHAIN/armv7a-linux-androideabi26-clang"
 
-(cd "$CRATES_DIR" && cargo build --release -p audio-driver-jni --target aarch64-linux-android)
-(cd "$CRATES_DIR" && cargo build --release -p audio-driver-jni --target armv7-linux-androideabi)
+(cd "$CRATES_DIR" && cargo build --release -p anywatch-jni --target aarch64-linux-android)
+(cd "$CRATES_DIR" && cargo build --release -p anywatch-jni --target armv7-linux-androideabi)
 
-cp "$CRATES_DIR/target/aarch64-linux-android/release/libaudio_driver_jni.so" "$OUT_JNI/arm64-v8a/"
-cp "$CRATES_DIR/target/armv7-linux-androideabi/release/libaudio_driver_jni.so" "$OUT_JNI/armeabi-v7a/"
+cp "$CRATES_DIR/target/aarch64-linux-android/release/libanywatch_jni.so" "$OUT_JNI/arm64-v8a/"
+cp "$CRATES_DIR/target/armv7-linux-androideabi/release/libanywatch_jni.so" "$OUT_JNI/armeabi-v7a/"
 
-ls -lh "$OUT_JNI/arm64-v8a/libaudio_driver_jni.so" "$OUT_JNI/armeabi-v7a/libaudio_driver_jni.so"
+ls -lh "$OUT_JNI/arm64-v8a/libanywatch_jni.so" "$OUT_JNI/armeabi-v7a/libanywatch_jni.so"
