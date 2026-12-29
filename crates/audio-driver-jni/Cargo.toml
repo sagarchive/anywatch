@@ -1,0 +1,12 @@
+[package]
+name = "audio-driver-jni"
+version = "0.2.0"
+edition = "2021"
+description = "Zero-dependency Android/JVM JNI bridge exposing #![forbid(unsafe_code)] audio-driver-core to Kotlin"
+
+[lib]
+name = "audio_driver_jni"
+crate-type = ["cdylib"]
+
+[dependencies]
+audio-driver-core = { path = "../audio-driver-core" }
